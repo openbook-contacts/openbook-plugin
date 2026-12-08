@@ -38,7 +38,7 @@ A new group of their own shows on their phones from the start. Private Contacts 
 
 ## 6. Share it
 
-`invite_users`, or `invite_links` where that's the tool you have, with the group, the person's name and their mobile number or email, and `add_to_group: false` unless they should be a contact in it too.
+`invite_links` with the group, the person's name and their mobile number or email, and `add_to_group: false` unless they should be a contact in it too. Openbook sends nothing: give the person the invite's `mailto:` or `sms:` link to send from their own email or Messages.
 
 - Pick their access in the invite: viewing only, or `add` and `edit` to keep it up to date together, and `delete` if they should remove contacts. To change it later, `group_access` shows who has access and their user IDs, then `manage_access` `change` with the person and the new access.
 - They see it by its name, like Family & Friends, or Private Contacts as the person's, like “Maya's Private Contacts”, and only what its rules show. They can't see the person's notes only they see.

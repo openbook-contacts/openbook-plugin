@@ -51,7 +51,7 @@ One message, every decision, each with your suggestion, so the person can answer
 - **Numbers with no cue,** as one list: “These 4 numbers have no label in the signature. Add them as mobile?”
 - **Likely duplicates** of contacts already there, by the same email or name, as one list: “Dennis Bartlett is in Personal already by email. Add him to Maple Court as the same contact?”
 - **Recommendations** you found, if any, and the group they'd go in.
-- **Helping people join** after: post the group's invite link to the email group themselves, or have Openbook email each person an invite (step 5).
+- **Helping people join** after: post the group's invite link to the email group themselves, or send each person an invite from their own email (step 5).
 
 End with one line they can say yes to: “Say yes and I'll do all of it, or tell me what to change.”
 
@@ -80,6 +80,6 @@ On “continue”, start from that checkpoint. Never read again what was read, o
 Say how many were added, how many joined contacts already there and got details they didn't have (`filled`), how many were merged, what was left out and why, and any likely duplicates nobody was asked about, with a yes to merge them. Then, as they picked in step 2:
 
 - **The invite link, posted by them.** The group's `share_page` in `my_access` opens its Share page, with its QR code and their invite link, like withopenbook.com/K7M2PQ9XRA, and Copy link. The invite link goes in the post, never the Share page's own address. Offer a draft for them to send from their own email: what the group is, that it shows up in everyone's phone contacts, what everyone in it sees and what takes a request, and the link. Openbook sends nothing to the email group.
-- **An email to each person:** `invite_users` with `people` and `add_to_group: false`, since they're in the group as contacts already (`invite-people`). Openbook emails up to 500 invites a day. Where your tools have `invite_links` in its place, each invite comes back with an email written for the person to send themselves.
+- **An email to each person, from them:** `invite_links` with `people` and `add_to_group: false`, since they're in the group as contacts already (`invite-people`). Each invite comes back with an email written for the person to send from their own email, as a `mailto:` link.
 
 Someone who joins from the link becomes a contact in the group with their mobile number, and only a mobile number matches them to a contact already there, so someone imported with only an email shows twice until merged: `search_contacts` with `duplicates: true` finds them, and `merge_contacts` merges them (`tidy-contacts`).
