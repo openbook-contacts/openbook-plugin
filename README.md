@@ -7,7 +7,7 @@ With Openbook in Claude you can:
 - Start a directory for your group and make groups like Parents or Coaches.
 - Add and update contacts, or hand Claude a spreadsheet, a photo of a sign-up sheet or an email thread, and check the contacts it makes before they're added.
 - Decide what everyone in each group sees of each field: Visible, Request required or Hidden.
-- Invite people by email, or with a text you send yourself.
+- Invite people with an invite link for each, which you send yourself by email or text; in ChatGPT and Grok, Openbook can email the invites for you.
 - Answer and make requests for a contact's number or email.
 - Put Openbook on your iPhone, iPad, Mac or Android phone, where the contacts stay current on their own, and choose whether each group shows in your Contacts or only when you search.
 - Keep each group's reminders, events and notes, see the birthdays coming up in your groups, merge contacts that are one person and undo a change to a contact.

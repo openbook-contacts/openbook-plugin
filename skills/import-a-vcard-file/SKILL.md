@@ -31,7 +31,7 @@ A file holds one card per person, from `BEGIN:VCARD` to `END:VCARD`.
 - **Others:** `ORG` is `company`, `TITLE` is `title`, `BDAY` is `birthday` (a date like 1985-03-04, or --03-04 with no year), `URL` is `url`, and `X-SOCIALPROFILE` or `IMPP` is `social`.
 - **Photos (`PHOTO`):** base64 after `ENCODING=b`, or a `data:` address. A photo is a field Openbook keeps as each group's rule for Photo says, Hidden until set. Photos make a file large, so ask before including them.
 - **Notes (`NOTE`):** what the person wrote about someone for themselves. Put it in the contact's `note_only_you` in `import_contacts`, which only they see, never anyone else, owners included. The contact's `note` is for everyone the group's Notes rule shows notes to, so never put a file's note there, in a field or with `add_note`, unless they ask for others to read it.
-- **Leave out** Openbook's own cards, which carry Openbook's links (`X-SOCIALPROFILE;type=openbook`) and their groups in the company (`ORG:Coaches` or `ORG:Acme Corp • Coaches`), or read “Openbook”, and cards that are only a List (`X-ADDRESSBOOKSERVER-KIND:group`).
+- **Leave out** Openbook's own cards, which carry Openbook's links (`X-SOCIALPROFILE;type=openbook`) and their groups in the company (`ORG:Riverside FC • Coaches\, Parents` from an iPhone, iPad or Mac, `ORG:Coaches` or `ORG:Acme Corp • Coaches`), or read “Openbook”, and cards that are only a List (`X-ADDRESSBOOKSERVER-KIND:group`).
 
 ## 4. Check and confirm
 

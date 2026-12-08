@@ -18,29 +18,31 @@ description: "Put Openbook on the person's iPhone, iPad, Mac or Android phone wi
 
 One profile adds four accounts, each listed under Lists in Contacts:
 
-- **Openbook • Organization Groups**: every group of an organization they own, like “Riverside FC • Parents”, and its Missing Group. Someone who owns no organization sees it empty, and it fills once they make one, with nothing to install again.
-- **Openbook • Shared by Others**: every group of an organization that they're in and don't own, By Request, and any organization's group they asked to join and are waiting on.
-- **Openbook • Personal Groups**: their own groups, each by its name alone, like “Book Club”, the groups someone else made in their own directory that they're in, like “Maya’s Private Contacts”, their Missing Group, the Openbook card and their own card.
-- **Openbook • Private Contacts**: everything they added with Find people through contacts, once they show it, as cards with no groups, each with its contact's own photo, and always the card Phone and Messages show for its number.
+- **Openbook • Groups**: every group they're in, whoever owns it: an organization's, like “Riverside FC • Parents”, their own by its name alone, like “Book Club”, and one someone else made, like “Maya’s Private Contacts”; each organization's Missing Group, for its owners, and their own; any group they asked to join and are waiting on; and the Openbook card.
+- **Openbook • By Request**: contacts other people shared with them, and the ones they requested from a scan that still wait, as cards with no groups. It's there even while it's empty.
+- **Openbook • Private Contacts**: everything they added with Find people through contacts, once they show it, as cards with no groups, and always the card Phone and Messages show for its number.
+- **Openbook • My Contact**: one group, My Contact, with their own card alone. On an iPhone they tap their name at the top of Contacts, then Add to List and “My Contact”, and My Card wears their QR Card; `my_card_shortcut` gives a shortcut that does it.
 
-A phone or Mac added before Openbook had four accounts keeps the accounts it had, with anything for an account it lacks in the one it calls Openbook, so nothing leaves it; adding it again with `add_to_device` brings the four accounts and their names. Android shows every group in one list of labels.
+Each contact's card there is a person, named as the contact is, with its groups as its company, like “Riverside FC • Coaches, Parents”. For people who can invite to the group, its photo frames the contact's photo, or their initials, with a small QR code at its foot. Contacts links a card to a contact of the same name in another account, like iCloud, so that person shows once.
+
+A phone or Mac whose profile is from before these four accounts shows only a group in each account, “Reinstall at withopenbook.com/devices”: `my_devices` marks it `needs_reinstall`, and the user opens their Devices page on that device and taps Reinstall, which puts the four accounts in place of what's there. Android shows every group in one list of labels.
 
 ## Seeing and removing devices
 
-`my_devices` lists their phones, iPads and Macs and when each last synced. `remove_device` takes Openbook off one: its Openbook contacts leave it at its next sync, and the browser it was set up in is signed out of Openbook's pages.
+`my_devices` lists their phones, iPads and Macs, when each last synced, and for an iPhone, iPad or Mac whether it `needs_reinstall` (above). `remove_device` takes Openbook off one: its Openbook contacts leave it at its next sync, and the browser it was set up in is signed out of Openbook's pages.
 
 ## Which groups show
 
 Each person picks, per group, with `update_settings` `groups` (each a `group` ID from `my_access` and `shown`):
 
-- `in_contacts`: the group and its contacts' cards, shown as “Riverside FC • Parents”, or for a group of a person's own “Personal • Book Club”.
+- `in_contacts`: the group and its contacts' cards, shown as “Riverside FC • Parents”, or for a group of a person's own by its name alone, “Book Club”.
 - `only_in_search`: off their phones; on an iPhone or iPad, searching in Contacts still finds its contacts.
-- Their own groups in Personal take the same two. Each group of their own they create starts in Contacts, and Private Contacts starts only in search; `personal_groups` shows them all or keeps them all only in search at once. By Request shows whenever it holds a contact someone shared.
+- Their own groups in Personal take the same two. Each group of their own they create starts in Contacts, and Private Contacts starts only in search; `personal_groups` shows them all or keeps them all only in search at once. By Request takes neither: what people shared with them always shows, in Openbook • By Request on an iPhone, iPad or Mac.
 
-Other settings: `groups_on_cards`, whether cards show a contact's groups in its company, like “Acme Corp • Coaches” or “Coaches” (on by default; false leaves the contact's own company), and `keep_contact_photos`, contacts' own photos on cards instead of a group's QR code.
+Other settings: `groups_on_cards`, whether cards show a contact's groups as its company, like “Riverside FC • Coaches” on an iPhone, iPad or Mac or “Acme Corp • Coaches” on Android (on by default; false leaves the contact's own company), and `keep_contact_photos`, contacts' own photos on cards instead of a group's QR code.
 
 ## When something's missing
 
-- A group isn't there: check its `shown` in `my_access`; Private Contacts starts hidden, and a group of their own may have been hidden; a lookup-only group never shows on phones. On an iPhone, look under the account it belongs in (above).
+- A group isn't there: check its `shown` in `my_access`; Private Contacts starts hidden, and a group of their own may have been hidden; a lookup-only group never shows on phones. On an iPhone, look under Openbook • Groups.
 - A contact isn't there: they see contacts only through groups that show on phones; `search_contacts` finds them in the app either way.
 - Changes reach phones at their next sync; `my_devices` says when each last synced.
