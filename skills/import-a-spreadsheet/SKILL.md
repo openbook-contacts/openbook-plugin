@@ -32,7 +32,7 @@ Map each column to a field and show the person the mapping before going on:
 - **A column that sorts people,** like Team, Grade, Role or Committee: offer a group for each value, named for who's in it, like Coaches and Parents, or U10 Parents.
 - **A column for each group,** like Choir, Ushers and Greeters with an X or Yes where someone's in it: a group for each column, and each person in every group they're marked in.
 - **A section for each group:** a row with only a heading, like “U10” or “Sopranos”, and people under it, puts everyone under it in that group, until the next heading.
-- **A row for a family,** like Parent 1, Parent 2 and Student: make a contact for each person with their own number or email, and offer a note everyone in the group reads, like “Parent of Ava (U10)”.
+- **A row for more than one person,** like Parent 1 and Parent 2: make a contact for each with their own number or email, and offer a note everyone in the group reads that ties them together, like “Partner of Sam Lee”.
 - **Columns that aren't contact details,** like paid, shirt size or allergies: leave them out unless the person asks for them as notes, and say that notes are read by everyone the group's Notes rule shows them to.
 
 ## 4. Check every value

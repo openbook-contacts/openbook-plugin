@@ -34,18 +34,6 @@ The plugin runs nothing on your computer. Its skills are instructions for Claude
 
 Every tool only does what you could do in Openbook yourself, with the directories and groups your account can reach, and Openbook asks Claude to confirm changes with you before making them. Openbook texts only codes, and notices to people who turn texts on themselves, and it never sells anything in Claude. How Openbook keeps and uses what it gets is in its Privacy Policy, https://withopenbook.com/privacy, and its Terms are at https://withopenbook.com/terms.
 
-## Children's contacts
-
-A directory can list children as contacts, like a school's class list that its staff and families use. Openbook treats a child's contact as it treats every contact:
-
-- **How it's used:** only to run Openbook for that directory. Openbook shows the contact to the people in its groups, only as the directory's owners set what each group sees, on their phones and in the apps they connect, like Claude. It never sells it, shows ads or uses it to train AI models.
-- **Who sees it:** nobody outside its groups, unless someone who has it shares it. Every directory is kept apart.
-- **How long it's kept:** while it's in a directory. A deleted contact waits 30 days in Recently Deleted, then is deleted for good.
-- **Permission:** a directory's owners need a parent or guardian's permission before listing a child, as Openbook's Terms require. A parent or guardian can ask the owners to correct or remove their child's contact, or email privacy@withopenbook.com, and Openbook works with the owners to act on it.
-- **Users:** people who sign in to Openbook must be 13 or older. Openbook doesn't ask anyone's age, and deletes an account it learns belongs to someone younger.
-
-The rest is in Openbook's Privacy Policy, https://withopenbook.com/privacy.
-
 ## Help
 
 Steps for connecting Openbook are at https://withopenbook.com/connect. Email support@withopenbook.com with anything else.
