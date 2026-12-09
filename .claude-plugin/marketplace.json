@@ -5,13 +5,13 @@
     "email": "support@withopenbook.com"
   },
   "metadata": {
-    "description": "Openbook: shared contact directories for clubs, schools and companies, on everyone's phone."
+    "description": "Openbook: shared contact directories for clubs, teams and companies, on everyone's phone."
   },
   "plugins": [
     {
       "name": "openbook",
       "source": "./",
-      "description": "Shared contact directories for clubs, schools and companies, on everyone's phone."
+      "description": "Shared contact directories for clubs, teams and companies, on everyone's phone."
     }
   ]
 }

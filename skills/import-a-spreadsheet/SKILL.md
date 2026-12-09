@@ -11,7 +11,7 @@ Use this when the person gives you rows of people: a team roster, a class roster
 
 ## 1. Decide where they go
 
-- Call `my_access`. Ask which directory and group the people go in, or offer to start one: `create_organization` with a `name` for a club, school or company, or without one for a group of the person's own in Personal, like Book Club.
+- Call `my_access`. Ask which directory and group the people go in, or offer to start one: `create_organization` with a `name` for a club, team or company, or without one for a group of the person's own in Personal, like Book Club.
 - Importing a whole file takes being an owner of the directory (`import_contacts`), which the person always is in Personal, into any group but Private Contacts, which only `add-phone-contacts` fills. Someone with add access who isn't an owner adds people one at a time with `add_contact`, and an add of a mobile number the directory already has waits for an owner.
 - **A roster from an email group,** like a groups.io or Google Group subscriber export: it's that email group's people. Set `email_group` to the email group's address on the group, like maplecourt@groups.io, confirming it with the person, and say what Founding Member is, as `import-from-email` does, without promising it. Then follow `import-from-email`'s rules for who sees what and its last step, helping people join.
 
@@ -29,7 +29,7 @@ Map each column to a field and show the person the mapping before going on:
 - **Name:** one name per contact, joining first and last name columns, “Hana Sato”. “Sato, Hana” is “Hana Sato”. A name for two people, like “Hana & Ken Sato”, is two contacts, each with their own number or email where the row has them; ask when two people share one number.
 - **Phone:** label each number `mobile`, `home` or `work`, from the column's name (Cell and Mobile are `mobile`). Only mobile numbers identify a person, so ask about a column just called Phone. Split a cell with two numbers, like “415-555-0148 / 415-555-0149”, and ask what each is.
 - **Email, address, company, title, birthday, website** (`url`): as their columns say.
-- **A column that sorts people,** like Team, Grade, Role or Committee: offer a group for each value, named for who's in it, like Coaches and Parents, or U10 Parents.
+- **A column that sorts people,** like Team, Role or Committee: offer a group for each value, named for who's in it, like Coaches and Parents, or U10 Parents.
 - **A column for each group,** like Choir, Ushers and Greeters with an X or Yes where someone's in it: a group for each column, and each person in every group they're marked in.
 - **A section for each group:** a row with only a heading, like “U10” or “Sopranos”, and people under it, puts everyone under it in that group, until the next heading.
 - **A row for more than one person,** like Parent 1 and Parent 2: make a contact for each with their own number or email, and offer a note everyone in the group reads that ties them together, like “Partner of Sam Lee”.

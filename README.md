@@ -1,6 +1,6 @@
 # Openbook
 
-Openbook gives a club, school, team or company one shared contact directory that shows up in everyone's phone contacts, and gives every person a directory of their own.
+Openbook gives a club, team or company one shared contact directory that shows up in everyone's phone contacts, and gives every person a directory of their own.
 
 With Openbook in Claude you can:
 

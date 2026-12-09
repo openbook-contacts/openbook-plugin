@@ -5,7 +5,7 @@ description: "Openbook's rules for every task: find people with search_contacts,
 
 # Working with Openbook
 
-Openbook is a shared contact directory: clubs, schools and companies keep one directory that shows up in everyone's phone contacts, and every person has a directory of their own, Personal. Other Openbook skills cover each job in detail; these rules hold for all of them.
+Openbook is a shared contact directory: clubs, teams and companies keep one directory that shows up in everyone's phone contacts, and every person has a directory of their own, Personal. Other Openbook skills cover each job in detail; these rules hold for all of them.
 
 - **To find someone or a number, start with `search_contacts`.** It needs no IDs, and each result carries the numbers and emails the person sees, so a number takes one call. **Call `my_access`** when you need their directories and groups, what their access allows there, or which tools they have, like before adding a contact or changing a group. Every tool only does what they could do in Openbook themselves.
 - **Confirm before changing anything:** contacts, groups, field rules, access, invites, settings and anything shared. Say what will change and who will see it, then wait for a yes. For a job of many steps, one yes covers all of it, so ask for it once.

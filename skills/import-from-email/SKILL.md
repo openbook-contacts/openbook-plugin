@@ -5,7 +5,7 @@ description: "Build an Openbook group from an email group (a Google Group, a gro
 
 # Import from an email group
 
-Use this when the people the person wants in a group are on an email group or a thread: a neighborhood Google Group, a groups.io group, a school's or club's mailing list, a book club's reply-all thread.
+Use this when the people the person wants in a group are on an email group or a thread: a neighborhood Google Group, a groups.io group, a club's or team's mailing list, a book club's reply-all thread.
 
 **The person's turns are the cost.** Each answer they give, and each “keep going”, is a turn. The whole job takes three: you ask everything at once, they answer, you finish and report. Never stop to show progress, to ask whether to go on, or to ask a question you could have asked in the one message.
 
