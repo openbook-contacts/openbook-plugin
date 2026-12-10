@@ -11,12 +11,12 @@ description: "Set up Openbook right after installing it: see what the person can
    - a spreadsheet, a CSV, a Google Sheets link or a PDF roster: `import-a-spreadsheet`;
    - a vCard file, like a List exported from Contacts: `import-a-vcard-file`;
    - a photo of a sign-up sheet, a printed roster or business cards: `import-from-a-photo`;
-   - an email group, like a Google Group, a groups.io group or a mailing list, or a reply-all thread: `import-from-email`;
+   - an email group, like a Google Group or another mailing list, or a reply-all thread: `import-from-email`;
    - the people they work with, at their company's email domain: `import-coworkers`;
    - the businesses and people their community recommends in its emails: `import-recommendations`;
    - nothing yet: start with a name and a first group, and add people as they come.
 
-   When they bring an email group, say what it can bring, in these words: “If yours is the first group from this email group that 5 people join, your QR Card becomes a Founding Member card.” Never promise it (`founding-member`).
+   When they bring an email group, say what it can bring, in these words: “If yours is the first group from this email group that 5 people join, you earn a Founding Member QR Card.” Never promise it (`founding-member`).
 
    Contacts live only in groups, so ask what to call its first group, for who's in it, like Parents, Volunteers or Sales People, and what everyone in it should see of each field: Visible, Request required or Hidden. Confirm both, then `create_organization` with `name`, `first_group` and `rules`. Leaving out `name` makes a group of their own in Personal instead, like Book Club, which suits a few friends or a family.
 4. **Invited to one:** they join from the invite link or the group's code, which asks for their mobile number and a texted code. Once they're in, `my_access` shows the group.

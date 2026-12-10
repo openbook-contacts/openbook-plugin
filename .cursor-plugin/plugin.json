@@ -1,14 +1,13 @@
 {
-  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "openbook",
-  "version": "1.2.13",
+  "version": "1.2.17",
   "description": "Shared contact directories for clubs, teams and companies, on everyone's phone.",
   "author": {
-    "name": "Openbook Contacts Inc.",
-    "email": "support@withopenbook.com",
-    "url": "https://withopenbook.com"
+    "name": "Openbook Contacts Inc."
   },
   "homepage": "https://withopenbook.com",
+  "repository": "https://github.com/openbook-contacts/openbook-plugin",
+  "license": "MIT",
   "keywords": [
     "contacts",
     "directory",

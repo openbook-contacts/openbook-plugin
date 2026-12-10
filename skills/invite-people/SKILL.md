@@ -8,7 +8,7 @@ description: "Invite people to an Openbook group by email or text, adding them t
 An invite, a group's code or someone's invite link lets someone new make their account at once, so inviting is the quickest way to bring people in.
 
 1. **Check who can invite.** Owners and people with Give access on the group can, and so can everyone with access when the group lets them (`anyone_can_invite`). `my_access` says.
-2. **Who and how.** Give each person's name in `people`, with a mobile number or an email. Openbook sends nothing: every invite comes back with its link and a `mailto:` or `sms:` link that opens the person's own email or Messages with the invite written. Give those links to the person to tap and send, one per person.
+2. **Who and how.** Give each person's name in `people`, with a mobile number or an email. Openbook sends nothing: every invite comes back with its link and a second link that opens the person's own email or Messages with the invite written. Give those links to the person to tap and send, one per person.
 3. **Access:** what each invited person can do in the group, `view` alone unless the person says more (`add`, `edit`, `delete`). Never more than the person inviting has.
 4. **Adding them as contacts:** `add_to_group` is on unless set to false, and adds each named person to the group as a contact with their number and email, which everyone with access to the group then sees by its field rules, before they join. Say so when you confirm. Set it to false for people already in the group, like contacts just imported.
 5. **Confirm** the names, the access and whether they're added as contacts, then call `invite_links`. Each invite in the result says whether its person was added, or why not.

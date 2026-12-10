@@ -19,11 +19,11 @@ A person keeps up to 5 groups of their own, Private Contacts and By Request not 
 
 ## 2. Set what others see
 
-As the group's owner, the person sees every field whatever its rules. The rules decide what anyone they share it with sees: for a shared contact book, suggest Visible for phone, email, address and birthday (`rules` like `phone.mobile`, `email`, `address.home`, `birthday`). Set them before importing.
+As the group's owner, the person sees every field whatever its rules. The rules decide what anyone they share it with sees: for a shared contact book, suggest Visible for phone, email, address and birthday (`rules` keyed `phone`, `email`, `address` and `birthday`). Set them before importing.
 
 ## 3. Explain requests from others
 
-Before importing, say it plainly: nobody sees their contacts; people they know can ask them for one of these contacts, and nothing is shared without their yes. What the group's rules show, like a contact's job title, company, city and shared notes, can help people they know find someone through them, never with a name or a number. To keep one contact out, `hide_contacts`; to keep the whole group out of everyone else's searches, Hide from search, which takes a plan (point to withopenbook.com, never a price). Notes only they see are never used.
+Before importing, say it plainly: nobody sees their contacts; people they know can ask them for one of these contacts, and nothing is shared without their yes. What the group's rules show, like a contact's job title, company, city and shared notes, can help people they know find someone through them, never with a name or a number. To keep one contact out, `hide_contacts`; to keep the whole group out of everyone else's searches, Hide from search, which takes a plan (point to Openbook's website, never a price). Notes only they see are never used.
 
 ## 4. Bring the contacts in
 
@@ -38,7 +38,7 @@ A new group of their own shows on their phones from the start. Private Contacts 
 
 ## 6. Share it
 
-`invite_links` with the group, the person's name and their mobile number or email, and `add_to_group: false` unless they should be a contact in it too. Openbook sends nothing: give the person the invite's `mailto:` or `sms:` link to send from their own email or Messages.
+`invite_links` with the group, the person's name and their mobile number or email, and `add_to_group: false` unless they should be a contact in it too. Openbook sends nothing: give the person the invite's link that opens it in their own email or Messages, to send.
 
 - Pick their access in the invite: viewing only, or `add` and `edit` to keep it up to date together, and `delete` if they should remove contacts. To change it later, `group_access` shows who has access and their user IDs, then `manage_access` `change` with the person and the new access.
 - They see it by its name, like Family & Friends, or Private Contacts as the person's, like “Maya's Private Contacts”, and only what its rules show. They can't see the person's notes only they see.

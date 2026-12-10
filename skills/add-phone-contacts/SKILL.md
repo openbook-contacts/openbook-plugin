@@ -13,13 +13,13 @@ Find people through contacts is how someone's own contacts come into Openbook. I
    - Mac: in Contacts, select All Contacts, then File, Export, Export vCard.
    - Android or Google Contacts on the web: Export, as a vCard or a Google CSV.
    - Outlook: export contacts as a CSV.
-   - Or they can email the file to their own Openbook address, which withopenbook.com/find-people gives them, or turn on Syncing in Openbook's iPhone app, which sends every contact as the phone holds it, without this app.
+   - Or they can email the file to their own Openbook address, which Find people through contacts on Openbook's website gives them, or turn on Syncing in Openbook's iPhone app, which sends every contact as the phone holds it, without this app.
 3. **In ChatGPT, pass the file itself** as `contacts_file` of `add_to_private_contacts`, with `done: true`: Openbook reads every card in it, as it reads an emailed one. Skip to step 6.
 4. **Anywhere else, read every field of each card** and send it as its `card`, the contact as an iPhone holds it, leaving nothing out:
    - A line that starts with a space or a tab continues the one before it.
    - `N` is family, given, middle, prefix and suffix: `familyName`, `givenName`, `middleName`, `namePrefix`, `nameSuffix`; `NICKNAME`, `X-MAIDENNAME` (`previousFamilyName`), the `X-PHONETIC-` names, `ORG` (company, then department), `TITLE` (`jobTitle`) and `NOTE` (`note`).
    - Lists, each entry `{ label, value }` in the file's order: `TEL` (`phoneNumbers`), `EMAIL`, `ADR` (`postalAddresses`, `{ street, city, state, postalCode, country }`), `URL`, `X-ABDATE` (`dates`, `{ year, month, day }`), `X-ABRELATEDNAMES` (`contactRelations`), `X-SOCIALPROFILE` (`socialProfiles`, `{ urlString, username, service }`) and `IMPP` (`instantMessageAddresses`, `{ username, service }`); `BDAY` is `birthday`, without its year when it's 1604 or left out.
-   - A label is its `TYPE`, like CELL or HOME, or a custom one on its own line in the same group, like `item1.X-ABLabel`; send it as written, Apple's own like `_$!<Mobile>!$_` too.
+   - A label is its `TYPE`, like CELL or HOME, or a custom one on its own `X-ABLabel` line sharing the value's group prefix, like item1; send it as written, Apple's own too, which put a word like Mobile between Apple's marks.
    - A contact with no number goes too; only numbers count toward the people they know.
    - Skip the person's own card, and Openbook's own cards, which carry Openbook's links, like Open in Openbook, Share Details or Request mobile, and their groups in the company, like “Riverside FC • Coaches” or “Acme Corp • Coaches”, or read “Openbook”: Openbook shows those already. Send each card's links in it all the same, and Openbook leaves its own out.
 5. **Ask who to keep out** before sending, like a doctor or an ex. You can leave them out, or hide them after with `hide_contacts`, so nobody can ask about them through the person.

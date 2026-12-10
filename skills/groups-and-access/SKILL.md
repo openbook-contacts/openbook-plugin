@@ -12,7 +12,7 @@ Each part takes its own permission, and owners hold them all. `my_access` says w
 - **Create:** `manage_groups` `create` with the `directory`, a `name` for who's in it, and `rules`. It takes Create groups in that directory; whoever creates a group gets every permission on it. A new group shows only Notes until its rules are set.
 - **How it looks** and **What people see:** `manage_groups` `update` with `name` and `color` (How it looks), and `rules`, `delivery` (`synced` to phones, or `lookup`, found only in this app) and `peer_grants_allowed` (whether people who see a field can say yes to a request for it), which take What people see.
 - **Read only on phones:** on an iPhone, iPad or Mac every contact is read only, and on Android a contact in more than one group of its directory, Private Contacts and By Request aside. Its card's last switch reads OFF • Allow edits on device, and the card carries Edit info for people who can edit it, which opens a page to change it. A change, delete or group change a phone makes to it changes nothing: it's kept in the contact's history, undone, and the person gets an email saying which change wasn't saved. A contact added on a phone is still added. On Android a contact in one group takes phones' edits, for people with edit access. No setting or permission changes this.
-- **Field rules:** keyed like `phone.mobile`, `email` or `note`, each `visible`, `request` or `hidden`. When a change closes a field, the result's `still_see` names who still sees it more openly, through their own overrides or another group, since the most open rule wins. Tell the person.
+- **Field rules:** keyed by a field's kind, like `phone`, `email` or `note`, or by its kind and one label, like mobile numbers alone, as the tools' descriptions show, each `visible`, `request` or `hidden`. When a change closes a field, the result's `still_see` names who still sees it more openly, through their own overrides or another group, since the most open rule wins. Tell the person.
 - **Who's in:** `manage_groups` `add_contacts` and `remove_contacts`. Removing never deletes: a contact out of every group waits in its directory's Missing Group.
 - **Delete the group:** `manage_groups` `delete` removes the group with its access and invites, and deletes none of its contacts. A directory's last group can't be deleted.
 
@@ -29,7 +29,7 @@ Each part takes its own permission, and owners hold them all. `my_access` says w
 
 ## The QR photo
 
-Each group's cards on iPhones show its QR photo, the code of the person's invite link that others scan to ask to join, in one look every group shares, on the group's color. People with How it looks change only its `color`, a hex code like #0B6870: show `preview_qr_photo` with the color first, then `manage_groups` `update`. Openbook refuses colors phones couldn't scan, saying why. Anything more, like a logo or a picture, is a look of its own that Openbook's team sets up: say to write to support@withopenbook.com. `qr_on_cards: false`, which takes a plan, shows contacts' own photos on cards instead.
+Each group's cards on iPhones show its QR photo, the code of the person's invite link that others scan to ask to join, in one look every group shares, on the group's color. People with How it looks change its `color`, a hex code like #0B6870, and how its contacts' cards look with no photo, their initials' `style` and `font`, the `circle` behind them and the `outside` color past it: show `preview_qr_photo` with them first, then `manage_groups` `update`. `contact-photos` says where each card's look comes from. Openbook refuses colors phones couldn't scan, saying why. Anything more, like a logo or a picture, is a look of its own that Openbook's team sets up: say to email Openbook's support team, whose address is on Openbook's website. `qr_on_cards: false`, which takes a plan, shows contacts' own photos on cards instead.
 
 ## Owners
 
@@ -38,4 +38,4 @@ Each group's cards on iPhones show its QR photo, the code of the person's invite
 - `activity_log` shows who changed what, through which app.
 - `move_to_organization` moves a group of the person's own, from Personal, into an organization they own, with its contacts, access and invites; it can't move back, so confirm.
 
-Hide from search, `qr_on_cards: false` and growing past the free plan's 25 users, 5 groups or 1,000 contacts take a plan: say so and point to withopenbook.com, never a price.
+Hide from search, `qr_on_cards: false` and growing past the free plan's 25 users, 5 groups or 1,000 contacts take a plan: say so and point to Openbook's website, never a price.
