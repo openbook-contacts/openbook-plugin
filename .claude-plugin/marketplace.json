@@ -1,8 +1,7 @@
 {
   "name": "openbook",
   "owner": {
-    "name": "Openbook Contacts Inc.",
-    "email": "support@withopenbook.com"
+    "name": "Openbook Contacts Inc."
   },
   "metadata": {
     "description": "Openbook: shared contact directories for clubs, teams and companies, on everyone's phone."
