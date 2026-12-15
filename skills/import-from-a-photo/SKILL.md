@@ -12,7 +12,7 @@ Use this when the person hands you pictures of people's details. Spreadsheets an
 3. **Read the page as it's meant.** A photo taken sideways, upside down or at an angle reads the right way up. A page cut off at an edge, blurry or in shadow: say which part you can't read, like “the last column on the right”, and ask for another photo of it rather than guessing. Read two columns on a page, and both sides of a sheet, in order.
 4. **Know what you're reading.**
    - A sign-up sheet: the heading often says what people signed up for, which can name the group, like Choir or Snack Rota. Crossed-out rows are out.
-   - Business cards: the name, company, title, work phone (`work`), a mobile only where the card marks one (M, Cell or Mobile), the email and the website. The card's picture isn't the person's photo: never add it as one.
+   - Business cards: the name, company, title, work phone (`work`), a mobile only where the card marks one (M, Cell or Mobile), the email and the website. The card's picture isn't the person's photo: never add it as one. A card with a business's name and no person's, like a shop's, is a company: add it with `kind: "company"`.
    - A screenshot of a group chat or a contacts screen: take only what it shows, and ask before adding people who only appear in someone else's message.
 5. **Headings make groups.** A page with sections, like Sopranos, Altos and Tenors, or U10 and U12, offers a group for each, with the people under each heading in it. Tell the person they can take a picture of each page or section to add its group.
 6. **Several photos:** keep one running table across them, and merge entries with the same mobile number, including one that shows in two overlapping photos.

@@ -29,6 +29,7 @@ Map each column to a field and show the person the mapping before going on:
 - **Name:** one name per contact, joining first and last name columns, “Hana Sato”. “Sato, Hana” is “Hana Sato”. A name for two people, like “Hana & Ken Sato”, is two contacts, each with their own number or email where the row has them; ask when two people share one number.
 - **Phone:** label each number `mobile`, `home` or `work`, from the column's name (Cell and Mobile are `mobile`). Only mobile numbers identify a person, so ask about a column just called Phone. Split a cell with two numbers, like “415-555-0148 / 415-555-0149”, and ask what each is.
 - **Email, address, company, title, birthday, website:** as their columns say.
+- **A row that's a business,** like a vendor or a local service on a list, not a person: it goes in as a company, with `kind: "company"` and the business's name as its name.
 - **A column that sorts people,** like Team, Role or Committee: offer a group for each value, named for who's in it, like Coaches and Parents, or U10 Parents.
 - **A column for each group,** like Choir, Ushers and Greeters with an X or Yes where someone's in it: a group for each column, and each person in every group they're marked in.
 - **A section for each group:** a row with only a heading, like “U10” or “Sopranos”, and people under it, puts everyone under it in that group, until the next heading.

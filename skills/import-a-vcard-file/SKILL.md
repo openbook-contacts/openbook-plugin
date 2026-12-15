@@ -25,6 +25,7 @@ A file holds one card per person, from `BEGIN:VCARD` to `END:VCARD`.
 
 - **Lines:** a line that starts with a space or a tab continues the line before it. A backslash escapes a comma, a semicolon or another backslash, and `\n` is a new line.
 - **Name:** `FN`, or else `N`'s parts (family;given;middle;prefix;suffix) as “given middle family suffix”. A card with neither, like a company's, takes `ORG` as its name.
+- **A company:** a card with `X-ABShowAs:COMPANY`, which Contacts shows as a company, goes in with `kind: "company"` and `ORG` as its name. A file attached as `contacts_file` does this by itself.
 - **Phones (`TEL`):** CELL, MOBILE and IPHONE are `mobile`; HOME `home`; WORK `work`; MAIN `main`. Skip FAX and PAGER. A custom label sits on its own `X-ABLabel` line sharing the number's group prefix, like item1, and Apple's own put a word like Mobile between Apple's marks: map each to `mobile`, `home`, `work`, `main` or `other`, since `import_contacts` takes only those. Only mobile numbers identify a person.
 - **Emails (`EMAIL`):** HOME `home`, WORK `work`, a school's `school`, anything else `other`.
 - **Addresses (`ADR`):** the parts after the first two (street;city;region;postal code;country) joined with commas, `home` or `work`.

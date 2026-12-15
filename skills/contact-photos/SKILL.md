@@ -1,31 +1,38 @@
 ---
 name: contact-photos
-description: "Change what a contact's card shows as its photo on the person's iPhones, iPads and Macs, as Change contact photo on its card does: its QR code, the contact's own photo or nothing of Openbook's, which card's photo shows where the phone joins cards of one name, uploading a photo, and how a card's circle looks, its color, initials style, font, circle and the color outside it."
+description: "Change the contact photo on the person's own iPhones, iPads and Macs, the small picture in lists, search, Recents and Messages, for one contact or every contact in one call: Openbook's, the contact's own photo, nothing of Openbook's, or a photo of their own choosing with each contact's initials on top, and how a card's circle looks, its color, initials style, font, circle and the color outside it."
 ---
 
 # Contact photos on phones
 
-Use this when someone wants a contact's picture on their phone changed, a QR code taken off or put back, a photo uploaded for a contact, or the look of the cards changed: their color, their initials, the circle or the color outside it.
+Use this when someone wants the small picture their phone shows for a contact changed, for one contact, a group or all of them: Openbook's put back, the contact's own photo, nothing of Openbook's, a photo of their own choosing, maybe with each contact's initials on top, or the look of the cards: their color, their initials, the circle or the color outside it.
 
-## What a card shows now
+The pictures that fill the screen, the contact poster with its QR code and the call poster, are set apart from the contact photo: `posters` says how.
 
-On an iPhone, iPad or Mac every contact's card is a circle, but for the QR Card of someone who has one, which is square. A circle shows the contact's photo where the person sees it, or their initials, with a small QR code and Openbook on a plate at its foot for a group the person can invite to. Start with `contact_photo`, with the `contact` from `search_contacts`, and say back what it shows in its own words:
+## What a contact photo is
 
-- Its photos: where iOS shows cards of one name in Openbook's accounts as one contact, like a contact in Private Contacts and in a group, each card's photo, this contact's first, with its groups and accounts, and which one the phone shows now.
-- What each shows: `qr_card`, the card with its QR code; `their_photo`, the contact's own photo with no code; or `no_photo`, nothing of Openbook's, so the phone shows the photo the person gave them before Openbook, or the contact's initials.
-- Its choices, which `change_contact_photo` can put on it. A contact they uploaded to their Private Contacts is held: it keeps its QR code until they have their QR Card. Say only that taking it off comes with their QR Card, never a price.
-- `can_upload`, whether they can upload a photo of the contact for everyone who sees it.
-- Its look, below, and which tool changes it.
+The contact photo is the small picture an iPhone, iPad or Mac shows for a contact in Contacts' list, search, Recents and Messages: a circle for a person, and a rounded square for a company or a group card. It never carries a QR code, which is on the contact poster on an iPhone or iPad with the latest iOS. iPads, Macs and older iPhones show no posters, so there a card shows its photo alone, and its share links are how it's shared.
+
+- **What the person sets shows only on their own phones.** Anyone who sees a contact can set its contact photo, with no edit access, and nobody else sees it or is told.
+- **On their phones,** what they set for a contact shows first; else, where that contact's person has a QR Card and they see their card, that person's own; else Openbook's: the contact's own photo where they see it, or their initials in the card's look.
+- **The contact's own photo** is something else: a field of the contact, which `update_contact` and `add_contact` change for everyone who sees it, with edit access. `change_contact_photo` never touches it.
+
+`contact_photo`, with one `contact` from `search_contacts`, says what its contact photo, contact poster and call poster are on their phones, who set each, the person, its own person with their QR Card, or Openbook, and what changes them. Where iOS shows cards of one name in Openbook's accounts as one contact, like a contact in Private Contacts and in a group, it also says which card's photo the phone shows. Say it back in its own words.
 
 ## Changing it, for the person alone
 
-Confirm first, then `change_contact_photo` with the `contact` whose photo it's about and one of these:
+Confirm once, then one `change_contact_photo` call, for exactly one of: `contacts`, up to 5,000 contact IDs; `groups`, up to 100 group IDs, every contact of those groups the person sees on their phones; or `all_contacts: true`, every contact they see on their phones. Then exactly one of:
 
-- `show` `qr_card` or `their_photo`, only where its choices list it. Either becomes the photo the phone shows where it joins cards of one name, and puts back any other card's photo that `from_your_phone` took off.
-- `show` `from_your_phone`: every photo of Openbook's comes off the cards joined with it, refused while one of them is held.
-- `photo`, a photo of the contact as base64 or an https link, which becomes the contact's photo for everyone who sees it, as `update_contact` would, so it takes edit access. Say that before uploading.
+- `show: "openbook"`, Openbook's: the contact's own photo where they see it, or their initials in the card's look, with its QR code on its contact poster.
+- `show: "their_photo"`, the contact's own photo, with no QR code anywhere on the card.
+- `show: "from_your_phone"`, nothing of Openbook's, so the phone shows the photo the person gave them before Openbook, or their initials.
+- A photo of the person's own choosing: `photo`, base64 or an https link, or several as `photos`, up to 20, spread across the contacts with `spread: "random"` or `spread: "in_order"`. `initials: true` draws each contact's initials over it. It shows on their phones in place of the rest until `show` picks another. Openbook finds faces itself; give `face` only with one photo, to point at one face among several. Any photo works; a square one at least 600 pixels across is sharpest.
 
-It answers as `contact_photo` does, and their phones show it at their next sync. `keep_contact_photos` in `update_settings` keeps contacts' own photos on every card instead; a contact they uploaded still keeps its code.
+A contact they uploaded to their Private Contacts keeps its QR code on its contact poster until they have their QR Card. Say only that taking it off comes with their QR Card, never a price.
+
+It answers with how many contacts it set, the first 10 by name, how many `more`, and `skipped`, each left out with why: read that back, and don't fetch the rest. Their phones show it from their next sync. `keep_contact_photos` in `update_settings` keeps contacts' own photos on every card instead.
+
+**“Use this photo as the background of all my contact photos, with their initials on top”** is one call: `change_contact_photo` with `all_contacts: true`, the photo and `initials: true`. Never list contacts first, never look at the photo to find a face, and never call once per contact.
 
 ## How the circle looks
 
@@ -34,10 +41,10 @@ Where a card has no photo, its circle shows the contact's initials in a style an
 - **One of the person's groups:** the group's `color`, `style`, `font`, `circle` and `outside`, through `manage_groups` `update`, for people with How it looks, for everyone who sees the group's cards. Show `preview_qr_photo` with them first.
 - **Several of the person's groups:** their Default ones, `default_color`, `default_style`, `default_font`, `default_circle` and `default_outside`, through `update_settings`, for them alone.
 - **Their Private Contacts or a Missing Group:** their own card's, through `update_my_card`. Private Contacts wears it until the group gets a look of its own through `manage_groups`.
-- **A QR Card:** square and its person's own, with no circle or outside to change.
+- **Someone with their QR Card:** that person's own contact photo, which only they change, unless the person set one for that contact.
 
 `outside` takes a hex code like #1C1C1E, or null for the card's own color. Openbook steers a color iOS would show as gray a little off it, as it does the card's own color, and refuses colors phones couldn't scan, saying why.
 
 ## Their own card
 
-`my_card` shows their own card and `update_my_card` changes it: its color, style, font, circle, `outside` and their photo. Their own photo shows to anyone else only with their QR Card, which makes their card square, and `original_photo` and `openbook_on_photo` false come with it too. Say what comes with their QR Card, never a price.
+`my_card` shows their own card and `update_my_card` changes it: its color, style, font, circle, `outside` and their photo, which is their own contact photo. `set_posters` with `my_card: true` sets their own posters (`posters`). All of it always shows on their own phones, and on other people's phones only while they have their QR Card, earned or upgraded to, which `my_card` says. Original photo (`original_photo`), their poster with no code, and Openbook on your poster off (`openbook_on_photo` false), no Openbook logo under the code, come with it too. Say what comes with their QR Card, never a price.
