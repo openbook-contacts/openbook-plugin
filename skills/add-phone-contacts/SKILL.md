@@ -23,7 +23,7 @@ Find people through contacts is how someone's own contacts come into Openbook. I
    - A contact with no number goes too; only numbers count toward the people they know.
    - Skip the person's own card, and Openbook's own cards, which carry Openbook's links, like Open in Openbook, Share Details or Request mobile, and their groups in the company, like “Riverside FC • Coaches” or “Acme Corp • Coaches”, or read “Openbook”: Openbook shows those already. Send each card's links in it all the same, and Openbook leaves its own out.
 5. **Ask who to keep out** before sending, like a doctor or an ex. You can leave them out, or hide them after with `hide_contacts`, so nobody can ask about them through the person.
-6. **Send** with `add_to_private_contacts`, up to 500 contacts a call, and `done: true` on the last call.
+6. **Send** with `add_to_private_contacts`, up to 1,000 contacts a call, and `done: true` on the last call.
 7. **Report** how many went in, and offer what's next:
    - finding someone now (`find-through-people-you-know`);
    - letting only people in their contacts send them requests (`update_settings` `requests_from: "contacts"`, see `request-controls`);

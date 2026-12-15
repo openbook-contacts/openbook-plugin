@@ -5,6 +5,7 @@ description: "Set up Openbook right after installing it: see what the person can
 
 # Get started with Openbook
 
+
 1. **See where they are.** Call `my_access`. It lists the directories and groups the person can act in. Everyone has their own directory, Personal.
 2. **Ask what brought them.** They run a group, like a club, a class, a team or a company; they were invited to one; they want their own contacts kept in Openbook, or shared with a partner (`host-your-contacts`); or they want to find someone through people they know.
 3. **Running a group:** ask what they have about who's in it, and use the import skill that fits:
