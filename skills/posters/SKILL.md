@@ -1,6 +1,6 @@
 ---
 name: posters
-description: "Set contact posters and call posters on the person's own phones: the picture that fills a contact's screen on an iPhone, with its QR code, and the one that fills the screen when they call. A photo or several spread across every contact in one call, a picture made from their words, a Memoji that looks like someone, or a monogram, with a photo style and a look for the name on calls, and their own card's posters, which reach other people's phones with their QR Card."
+description: "Set contact posters and call posters: the picture that fills a contact's screen on an iPhone, with its QR code, and the one that fills the screen when they call. On the person's own phones, for one contact, many or every contact, ones they get later too; for everyone in a group they run; a photo or several spread across contacts in one call, a picture made from their words with the parts iOS covers kept clear, a Memoji that looks like someone, or a monogram, with a photo style and a look for the name on calls, and their own card's posters, which reach other people's phones with their QR Card."
 ---
 
 # Posters
@@ -20,19 +20,21 @@ The two are the **posters**. iOS 18 and Macs show none. Posters reach phones at 
 ## Who sees what
 
 - **What the person sets for a contact shows only on their own phones.** Anyone who sees a contact can set its posters, with no edit access, and nobody else sees them or is told.
+- **A group's posters for everyone** (`groups` with `for_everyone: true`): a group's owners, or anyone holding How it looks there, set posters every contact of it shows on the phones of everyone who sees them. A contact in several such groups shows their photo posters together above its name, the one set last first.
 - **Their own posters** (`my_card: true`) always show on their own phones, and on other people's phones only while they have their QR Card, earned or upgraded to. Say it comes with their QR Card, never a price.
-- **On their phones,** what they set for a contact shows first; else a poster Openbook's team put on that contact's cards on their phones; else, where that contact's person has a QR Card, that person's own; else Openbook's: the contact's photo framed on their faces, or their initials on Two hues or Aurora, which they pick on Manage Account.
+- **On their phones,** what they set for a contact shows first; else a poster Openbook's team put on that contact's cards on their phones; else, where that contact's person has a QR Card, that person's own; else their own posters for every contact (`all_contacts`); else what its groups' owners set for everyone in them; else Openbook's: the contact's photo framed on their faces, or their initials on Two hues or Aurora, which they pick on Manage Account.
 - **The QR code** stays on the contact poster whoever set its picture, as the card carries it: a group's code, or a card's own. A card shows none where its group turned codes off, or where the person picked Their photo or keeps contacts' own photos. A contact they uploaded to their Private Contacts keeps its code until they have their QR Card.
 
-`contact_photo` with one `contact` says what its contact photo, contact poster and call poster are on their phones and whose poster the phone shows (`you`, `openbook_team`, `them` or `openbook`); `my_card` says their own. When someone asks for a contact's “photo” without saying which, `contact-photos` says what to ask. `poster_options` lists every choice below, and where each shows.
+`contact_photo` with one `contact` says what its contact photo, contact poster and call poster are on their phones and whose poster the phone shows (`you`, `openbook_team`, `them`, `your_default`, `group` with the groups and `mosaic` where several show together, or `openbook`); `my_card` says their own. When someone asks for a contact's “photo” without saying which, `contact-photos` says what to ask. `poster_options` lists every choice below, and where each shows.
 
 ## Doing it in bulk, in one call
 
-`set_posters` takes who it's for as exactly one of: `contacts`, up to 5,000 contact IDs; `groups`, up to 100 group IDs, every contact of those groups the person sees on their phones; `all_contacts: true`, every contact they see on their phones; or `my_card: true`, their own card. A job is one call, whatever its size:
+`set_posters` takes who it's for as exactly one of: `contacts`, up to 5,000 contact IDs; `groups`, up to 100 group IDs, every contact of those groups the person sees on their phones, or with `for_everyone: true` the groups' own posters for everyone in them; `all_contacts: true`, their own posters for every contact on their phones, ones they get later too; or `my_card: true`, their own card. With `for_everyone` or `all_contacts`, each contact takes one of several pictures by its ID, now and later, so `spread: "in_order"` goes only with `contacts` or `groups` alone. A job is one call, whatever its size:
 
 - **“Use these 10 photos at random for every poster in my contacts.”** One call: `set_posters` with `all_contacts: true`, the 10 as `pictures` and `spread: "random"`. The call poster follows the contact poster.
-- **“Use this photo as my poster for all my contacts.”** One call: `all_contacts: true` and the photo as `picture`. Each contact's poster still carries that contact's own QR code. “My poster” on its own means their own card: `my_card: true`.
-- **“Use this photo as the background of all my contact photos, with their initials on top.”** That's the contact photo, not a poster: one call to `change_contact_photo` with `all_contacts: true`, the photo and `initials: true` (`contact-photos`).
+- **“Use this photo as my poster for all my contacts.”** One call: `all_contacts: true` and the photo as `picture`. Each contact's poster still carries that contact's own QR code, and contacts they add later get it too. “My poster” on its own means their own card: `my_card: true`.
+- **“Make this the poster for everyone in Parents.”** One call: `groups` with Parents' ID, `for_everyone: true` and the photo, for someone who runs it; without `for_everyone`, it's their own phones alone. Say whose phones change.
+- **“Use this photo as the background of all my contact photos, with their initials on top.”** That's the contact photo, not a poster: one call to `change_contact_photo` with `all_contacts: true` and the photo; the initials go on by themselves (`contact-photos`).
 - **Some contacts, not all:** `groups` with the IDs from `my_access`, or `contacts` with the IDs from `search_contacts` for the people they named.
 
 So the person's chat isn't used up on work Openbook does itself:
@@ -40,7 +42,7 @@ So the person's chat isn't used up on work Openbook does itself:
 - **Never list contacts first** to set something on all of them, or on a whole group: `all_contacts` and `groups` do that.
 - **Never look at a picture to find a face.** Openbook finds faces itself and frames each poster on them.
 - **Never call once per contact.** One call covers them all.
-- **Read back the answer as it comes:** how many contacts it set, the first 10 by name, how many `more`, `skipped`, each left out with why, and `shows`, where the change shows and what it left alone. Don't fetch the rest.
+- **Read back the answer as it comes:** how many contacts it set, the first 10 by name, how many `more`, `skipped`, each left out with why, and `shows`, where the change shows and what it left alone. Don't fetch the rest. Where `pictures` says a picture's faces, or a picture with no face, fell `under` the name, the QR code, the buttons or a call's name, say so plainly and offer another picture; nothing was refused.
 
 Openbook draws each contact's poster on its own, so a thousand posters take minutes to reach their phones, not a thousand calls. Confirm once with the person before the call, saying what it sets and on whose phones, then make it.
 
@@ -51,6 +53,8 @@ Openbook draws each contact's poster on its own, so a thousand posters take minu
 A picture you made from the person's words is a photo like any other: make it, show it to them, and set it the same way. Only make one of the person themselves, or of someone who's agreed to it.
 
 **Faces:** Openbook finds them and fits the picture to every iPhone's screen. Give `face` only with one picture, and only to point at one face among several: `x` and `y`, its middle, and `size`, its height from forehead to chin, each a fraction of the picture from 0 to 1.
+
+**What iOS covers:** `poster_options`' `layout` gives, for each iPhone screen Openbook draws posters for, in points, the top bar with the back and Edit buttons, the name and the line under it, the QR code's plate beside or above the name, at the right or the left, Message, Call, FaceTime and Mail, and the details under them; on a call, the name at the top and the buttons from about 70% down; Openbook's logo on calls; and where Openbook puts faces, between the top bar and the chin line its `faces` gives. When you make a picture, keep what matters, a face, a word or a logo, out of them: a portrait with the subject in the upper third works on every screen. A picture with no face fills the screen across and is never zoomed, its middle where initials go, so one the shape of the screen loses about its top 18%, and a square one reaches about 46% down, its last part under the QR code. Nothing is refused for where it falls; the answer's `pictures` says what landed where.
 
 **Sizes that work on every iPhone:** any JPEG, PNG or HEIC up to 30 MB. The sharpest is a portrait at least 1320 pixels wide, with the face at least a sixth of the picture's height. A square or landscape photo works too: Openbook enlarges it as far as stays sharp and fills the rest. A small face in a large picture comes out soft, so say so and suggest a closer photo.
 

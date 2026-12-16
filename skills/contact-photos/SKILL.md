@@ -1,6 +1,6 @@
 ---
 name: contact-photos
-description: "Change the contact photo on the person's own iPhones, iPads and Macs, the small picture in lists, search, Recents and Messages, for one contact or every contact in one call: Openbook's, the contact's own photo, nothing of Openbook's, or a photo of their own choosing with each contact's initials on top, and how a card's circle looks, its color, initials style, font, circle and the color outside it."
+description: "Change the contact photo, the small picture in lists, search, Recents and Messages: on the person's own iPhones, iPads and Macs for one contact or every contact in one call, ones they get later too, or for everyone in a group they run: Openbook's, the contact's own photo, nothing of Openbook's, or a photo of their own choosing with each contact's initials on top, and how a card's circle looks, its color, initials style, font, circle and the color outside it."
 ---
 
 # Contact photos on phones
@@ -14,10 +14,11 @@ The pictures that fill the screen, the contact poster with its QR code and the c
 The contact photo is the small picture an iPhone, iPad or Mac shows for a contact in Contacts' list, search, Recents and Messages: a circle for a person, and a rounded square for a company or a group card. It never carries a QR code, which is on the contact poster on an iPhone or iPad with the latest iOS. iPads, Macs and older iPhones show no posters, so there a card shows its photo alone, and its share links are how it's shared.
 
 - **What the person sets shows only on their own phones.** Anyone who sees a contact can set its contact photo, with no edit access, and nobody else sees it or is told.
-- **On their phones,** what they set for a contact shows first; else, where that contact's person has a QR Card and they see their card, that person's own; else Openbook's: the contact's own photo where they see it, or their initials in the card's look.
+- **A group's photo for everyone** (`groups` with `for_everyone: true`): a group's owners, or anyone holding How it looks there, set a photo every contact of it shows on the phones of everyone who sees them, with each contact's initials over it. A contact in several such groups shows the groups' photos together, the one set last first, with a small pill under the initials saying how many of the person's groups they're in.
+- **On their phones,** what they set for a contact shows first, a pick of Openbook's included; else, where that contact's person has a QR Card and they see their card, that person's own; else their own photo for every contact (`all_contacts`); else what its groups' owners set for everyone in them; else Openbook's: the contact's own photo where they see it, or their initials in the card's look.
 - **The contact's own photo** is something else: a field of the contact, which `update_contact` and `add_contact` change for everyone who sees it, with edit access. `change_contact_photo` never touches it.
 
-`contact_photo`, with one `contact` from `search_contacts`, says what its contact photo, contact poster and call poster are on their phones and what changes them. The posters' `set_by` is whose poster the phone shows: `you`, the person's own, which goes over everything else; `openbook_team`, one Openbook's team put on that contact's cards on their phones, which a poster of their own replaces; `them`, the contact's person's own, with their QR Card; or `openbook`, Openbook's. Where iOS shows cards of one name in Openbook's accounts as one contact, like a contact in Private Contacts and in a group, it also says which card's photo the phone shows, and each card's poster as `poster_set_by`. Say it back in its own words.
+`contact_photo`, with one `contact` from `search_contacts`, says what its contact photo, contact poster and call poster are on their phones and what changes them. The posters' `set_by` is whose poster the phone shows: `you`, the person's own, which goes over everything else; `openbook_team`, one Openbook's team put on that contact's cards on their phones, which a poster of their own replaces; `them`, the contact's person's own, with their QR Card; `your_default`, their own for every contact; `group`, its groups' for everyone, with `groups` and `mosaic` where several show together; or `openbook`, Openbook's. `standing_photo` says the same of the contact photo where it's their own for every contact or its groups', with `count`, the pill's. Where iOS shows cards of one name in Openbook's accounts as one contact, like a contact in Private Contacts and in a group, it also says which card's photo the phone shows, and each card's poster as `poster_set_by`. Say it back in its own words.
 
 ## When someone says “photo”
 
@@ -29,18 +30,20 @@ Their phones get a change at their next sync. When someone says a change isn't s
 
 ## Changing it, for the person alone
 
-Confirm once, then one `change_contact_photo` call, for exactly one of: `contacts`, up to 5,000 contact IDs; `groups`, up to 100 group IDs, every contact of those groups the person sees on their phones; or `all_contacts: true`, every contact they see on their phones. Then exactly one of:
+Confirm once, then one `change_contact_photo` call, for exactly one of: `contacts`, up to 5,000 contact IDs; `groups`, up to 100 group IDs, every contact of those groups the person sees on their phones, or with `for_everyone: true` the groups' own photo for everyone in them, on everyone's phones; or `all_contacts: true`, their own photo for every contact on their phones, ones they get later too. Then exactly one of:
 
 - `show: "openbook"`, Openbook's: the contact's own photo where they see it, or their initials in the card's look, with its QR code on its contact poster.
 - `show: "their_photo"`, the contact's own photo, with no QR code anywhere on the card.
 - `show: "from_your_phone"`, nothing of Openbook's, so the phone shows the photo the person gave them before Openbook, or their initials.
-- A photo of the person's own choosing: `photo`, base64 or an https link, or several as `photos`, up to 20, spread across the contacts with `spread: "random"` or `spread: "in_order"`. `initials: true` draws each contact's initials over it. It shows on their phones in place of the rest until `show` picks another. Openbook finds faces itself; give `face` only with one photo, to point at one face among several. Any photo works; a square one at least 600 pixels across is sharpest.
+- A photo of the person's own choosing: `photo`, base64 or an https link, or several as `photos`, up to 20, spread across the contacts with `spread: "random"` or, for `contacts` or `groups` alone, `spread: "in_order"`. Each contact's initials go over it; `initials: false` leaves them off, only when the person asks for the photo alone. It shows on their phones in place of the rest until `show` picks another, and `show: "openbook"` with `for_everyone` or `all_contacts` takes those off. Openbook finds faces itself; give `face` only with one photo, to point at one face among several. Any photo works; a square one at least 600 pixels across is sharpest.
 
 A contact they uploaded to their Private Contacts keeps its QR code on its contact poster until they have their QR Card. Say only that taking it off comes with their QR Card, never a price.
 
 It answers with how many contacts it set, the first 10 by name, how many `more`, and `skipped`, each left out with why, and `shows`, a sentence saying where the change shows and what it left alone: read that back, and don't fetch the rest. Their phones show it from their next sync. `keep_contact_photos` in `update_settings` keeps contacts' own photos on every card instead.
 
-**“Use this photo as the background of all my contact photos, with their initials on top”** is one call: `change_contact_photo` with `all_contacts: true`, the photo and `initials: true`. Never list contacts first, never look at the photo to find a face, and never call once per contact.
+**“Use this photo as the background of all my contact photos, with their initials on top”** is one call: `change_contact_photo` with `all_contacts: true` and the photo; the initials go on by themselves, and contacts they add later get it too. **“Set this as the photo for everyone in Parents”** is one call with `groups`, `for_everyone: true`, the photo and `posters: true` for its posters too, for someone who runs Parents. Never list contacts first, never look at the photo to find a face, and never call once per contact.
+
+**A photo you make for it:** iOS shows a person's contact photo as the largest circle in the square, so its corners never show; the initials sit over its middle, about a third of its height, and from two groups the pill sits about 83% down. `poster_options` gives these as fractions in its layout's `contact_photo`, so keep a face or a word clear of them.
 
 ## How the circle looks
 
