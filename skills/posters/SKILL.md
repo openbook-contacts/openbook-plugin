@@ -15,16 +15,16 @@ On an iPhone or iPad on iOS 27, a contact shows three pictures, each set on its 
 - **The contact poster:** the picture that fills the contact's screen behind their name, with the card's QR code on a white plate beside the name, or above it where the name is too long, at the right or the left, with Openbook's logo under it.
 - **The call poster:** the picture that fills the screen when they call, in the Phone app's Favorites and in Edit, with no QR code and Openbook's logo low and large. Until it's set on its own, it's the contact poster's picture.
 
-The two are the **posters**. iOS 18 and Macs show none. Posters reach phones at their next sync and can take a few minutes more to show. Never call a poster or a picture a QR Card: the QR Card is what a person earns or upgrades to.
+The two are the **posters**. iOS 18 and Macs show none. Posters reach phones at their next sync and can take a few minutes more to show; `contact_photo`'s `devices` says whether each phone has the new one yet (`contact-photos`). Never call a poster or a picture a QR Card: the QR Card is what a person earns or upgrades to.
 
 ## Who sees what
 
 - **What the person sets for a contact shows only on their own phones.** Anyone who sees a contact can set its posters, with no edit access, and nobody else sees them or is told.
 - **Their own posters** (`my_card: true`) always show on their own phones, and on other people's phones only while they have their QR Card, earned or upgraded to. Say it comes with their QR Card, never a price.
-- **On their phones,** what they set for a contact shows first; else, where that contact's person has a QR Card, that person's own; else Openbook's: the contact's photo framed on their faces, or their initials on Two hues or Aurora, which they pick on Manage Account.
+- **On their phones,** what they set for a contact shows first; else a poster Openbook's team put on that contact's cards on their phones; else, where that contact's person has a QR Card, that person's own; else Openbook's: the contact's photo framed on their faces, or their initials on Two hues or Aurora, which they pick on Manage Account.
 - **The QR code** stays on the contact poster whoever set its picture, as the card carries it: a group's code, or a card's own. A card shows none where its group turned codes off, or where the person picked Their photo or keeps contacts' own photos. A contact they uploaded to their Private Contacts keeps its code until they have their QR Card.
 
-`contact_photo` with one `contact` says what its contact photo, contact poster and call poster are on their phones and who set each; `my_card` says their own. `poster_options` lists every choice below, and where each shows.
+`contact_photo` with one `contact` says what its contact photo, contact poster and call poster are on their phones and whose poster the phone shows (`you`, `openbook_team`, `them` or `openbook`); `my_card` says their own. When someone asks for a contact's “photo” without saying which, `contact-photos` says what to ask. `poster_options` lists every choice below, and where each shows.
 
 ## Doing it in bulk, in one call
 
@@ -40,7 +40,7 @@ So the person's chat isn't used up on work Openbook does itself:
 - **Never list contacts first** to set something on all of them, or on a whole group: `all_contacts` and `groups` do that.
 - **Never look at a picture to find a face.** Openbook finds faces itself and frames each poster on them.
 - **Never call once per contact.** One call covers them all.
-- **Read back the answer as it comes:** how many contacts it set, the first 10 by name, how many `more`, and `skipped`, each left out with why. Don't fetch the rest.
+- **Read back the answer as it comes:** how many contacts it set, the first 10 by name, how many `more`, `skipped`, each left out with why, and `shows`, where the change shows and what it left alone. Don't fetch the rest.
 
 Openbook draws each contact's poster on its own, so a thousand posters take minutes to reach their phones, not a thousand calls. Confirm once with the person before the call, saying what it sets and on whose phones, then make it.
 
