@@ -15,7 +15,7 @@ description: "Set up Openbook right after installing it: see what the person can
    - an email group, like a Google Group or another mailing list, or a reply-all thread: `import-from-email`;
    - the people they work with, at their company's email domain: `import-coworkers`;
    - the businesses and people their community recommends in its emails: `import-recommendations`;
-   - nothing yet: start with a name and a first group, and add people as they come.
+   - nothing yet: start with a name and a first group, and add people as they come, one at a time with the `add-a-contact` skill.
 
    When they bring an email group, say what it can bring, in these words: “If yours is the first group from this email group that 5 people join, you earn a Founding Member QR Card.” Never promise it (`founding-member`).
 
