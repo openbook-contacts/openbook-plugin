@@ -1,11 +1,11 @@
 ---
 name: contact-photos
-description: "Change the contact photo, the small picture in lists, search, Recents and Messages: on the person's own iPhones, iPads and Macs for one contact or every contact in one call, ones they get later too, or for everyone in a group they run: Openbook's, the contact's own photo, nothing of Openbook's, or a photo of their own choosing with each contact's initials on top, and how a card's circle looks, its color, initials style, font, circle and the color outside it."
+description: "Change the contact photo, the small picture in lists, search, Recents and Messages: on the person's own iPhones, iPads and Macs for one contact or every contact in one call, ones they get later too, or for everyone in a group they run: Openbook's, the contact's own photo, nothing of Openbook's, or a photo of their own choosing with each contact's initials on top, and how a contact's card looks on their own phones, its color, initials style, font, circle and the color outside it."
 ---
 
 # Contact photos on phones
 
-Use this when someone wants the small picture their phone shows for a contact changed, for one contact, a group or all of them: Openbook's put back, the contact's own photo, nothing of Openbook's, a photo of their own choosing, maybe with each contact's initials on top, or the look of the cards: their color, their initials, the circle or the color outside it.
+Use this when someone wants the small picture their phone shows for a contact changed, for one contact, a group or all of them: Openbook's put back, the contact's own photo, nothing of Openbook's, a photo of their own choosing, maybe with each contact's initials on top, or how a contact's card looks on their phones: its color, its initials, the circle or the color outside it.
 
 The pictures that fill the screen, the contact poster with its QR code and the call poster, are set apart from the contact photo: `posters` says how.
 
@@ -47,15 +47,14 @@ It answers with how many contacts it set, the first 10 by name, how many `more`,
 
 ## How the circle looks
 
-Where a card has no photo, its circle shows the contact's initials in a style and font, on a circle in the card's color, White until it's picked; past the circle is the outside color, which iOS paints the screen behind an opened contact from. `contact_photo` says where each card's look comes from:
+Where a card has no photo, its circle shows the contact's initials in a style and font, on a circle in the card's color, Aurora until another is picked; past the circle is the outside color, which iOS paints the screen behind an opened contact from. No group has a color or a look of its own. `contact_photo`'s `look` says how the card looks and, in `from`, where each part comes from, the first of:
 
-- **One of the person's groups:** the group's `color`, `style`, `font`, `circle` and `outside`, through `manage_groups` `update`, for people with How it looks, for everyone who sees the group's cards. Show `preview_qr_photo` with them first.
-- **Several of the person's groups:** their Default ones, `default_color`, `default_style`, `default_font`, `default_circle` and `default_outside`, through `update_settings`, for them alone.
-- **Their Private Contacts or a Missing Group:** their own card's, through `update_my_card`. Private Contacts wears it until the group gets a look of its own through `manage_groups`.
-- **Someone with their QR Card:** that person's own contact photo, which only they change, unless the person set one for that contact.
+- **`you`, what the person set for that contact,** on their own phones alone: `change_contact_photo` with `contacts`, or `groups` for each contact of those groups on their phones, never `all_contacts` or `for_everyone`, with any of `color`, a hex code like #0B6870; `style`; `font`, with `font_weight`, `italic` and `letter_spacing`; `circle`; and `outside`. Each part is its own, `null` takes one off, and `reset_look: true` takes them all off. A look can go alone or beside one of `show` or a photo.
+- **`them`, someone with their QR Card:** that person's own card's color, style, font and outside color, unless the person set them for that contact.
+- **`openbook`, Openbook's:** one of eight colors, picked from the contact itself, so each contact keeps its own whatever groups it's in, the Gradient style, the System font and the Aurora circle.
 
-`outside` takes a hex code like #1C1C1E, or null for the card's own color. Openbook steers a color iOS would show as gray a little off it, as it does the card's own color, and refuses colors phones couldn't scan, saying why.
+`outside` takes a hex code like #1C1C1E; with none it's a tone of the card's photo where it shows one, or else the card's own color. Openbook steers a color iOS would show as gray a little off it, as it does the card's own color, and refuses a color that would pass for Silver, Gold or Black Gold or that phones couldn't scan, saying why.
 
 ## Their own card
 
-`my_card` shows their own card and `update_my_card` changes it: its color, style, font, circle, `outside` and their photo, which is their own contact photo. `set_posters` with `my_card: true` sets their own posters (`posters`). All of it always shows on their own phones, and on other people's phones only while they have their QR Card, earned or upgraded to, which `my_card` says. Original photo (`original_photo`), their poster with no code, and Openbook on your poster off (`openbook_on_photo` false), no Openbook logo under the code, come with it too. Say what comes with their QR Card, never a price.
+`my_card` shows their own card and `update_my_card` changes it: its color, style, font, circle (Aurora until they pick another), `outside` and their photo, which is their own contact photo. `set_posters` with `my_card: true` sets their own posters (`posters`). All of it always shows on their own phones, and on other people's phones only while they have their QR Card, earned or upgraded to, which `my_card` says. Original photo (`original_photo`), their poster with no code, and Openbook on your poster off (`openbook_on_photo` false), no Openbook logo under the code, come with it too. Say what comes with their QR Card, never a price.
