@@ -1,14 +1,23 @@
 ---
 name: share-details
-description: "Share contact details on Openbook before anyone asks: a contact's details from that contact's card on their phone, on Openbook's own pages rather than in this chat, or for the person's own, their card's link, so people request it."
+description: "Share contact details on Openbook before anyone asks: the person's own details with everyone in a group they're in or with one person, a contact's details with one person or with a group, see everything they've shared, and stop a share."
 ---
 
 # Share details before anyone asks
 
-Sharing before anyone asks happens on Openbook's pages, not through a tool here.
+`share_details` shares what the person picks with the people they choose, before anyone asks. Nothing is shared without their yes, so say exactly what goes to whom and wait for it.
 
-1. **Their own details:** Openbook no longer sends them before anyone asks. Give them their card's link instead, `link` from `my_card`: it opens their card, where people request their contact, and they get it once the person says yes. My Card, `page` from `my_card`, has the same link with Text it and Copy link.
-2. **A contact's details:** on an iPhone, iPad or Mac with Openbook, the contact's card has Share Details, which opens a page for that contact where they share it with one person or with everyone in a group. Say so, rather than offering to share it here.
-3. **See or stop what they've shared:** My Card's Everything you've shared lists it, with Stop sharing, and a contact's Share Details page lists what they shared of it.
-4. **Never say whether a number uses Openbook.** The pages don't either.
-5. **If they want someone to ask them instead,** that's a request: see the answer-requests skill.
+1. **Find who and what.** `my_card` has the person's own contact and its fields; `search_contacts` finds anyone else, and each result says which fields the person sees. Only fields they see can be shared, in `fields`, each by its key as `get_contact` gives it: the kind of field, a dot and its label, like the mobile phone, the work email or the home address. A note is never shared.
+2. **Their own details:** leave `contact` out.
+   - With everyone who sees them in a group they're in: `with_group`. It reaches them even where the group makes people request those fields or hides them, and it tells nobody; the fields show once phones sync.
+   - With one person: `with_contact`, a contact they already see.
+3. **Someone else's details:** `contact`, with `fields`.
+   - With one person: `with_contact`. It's the grant that person's request would get, and they're told.
+   - With everyone who sees it in a group: `with_group`, which takes Share with the group there. Where the person doesn't hold it, say so and who manages the group.
+4. **The person getting it is always a contact,** by its ID, never a number or an email typed in. Someone they have no contact for goes in Private Contacts first, with `add_to_private_contacts`, then share with that contact.
+5. **Never say whether a number uses Openbook.** The result reads the same either way, so say only that it's shared and that the person sees it once they're on Openbook with that number.
+6. **See what they've shared:** `my_shares` lists it, with groups and with people, each with its ID.
+7. **Stop sharing:** `share_details` with `action: "stop"` and `share`, the ID from `my_shares`, only when the person says so. It ends the share and takes back what it put in someone's By Request.
+8. **Their whole card, for anyone:** `link` from `my_card` opens their QR Card, where people request their contact and get it once they say yes.
+
+Shares with one person stop at 20 a day. If they'd rather someone ask them instead, that's a request: see the answer-requests skill.

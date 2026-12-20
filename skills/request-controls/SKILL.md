@@ -14,4 +14,6 @@ Explain requests from others before naming them: nobody sees the person's contac
 - **Texts about requests:** `update_settings` `texts: true` only when the person asks for texts themselves, after telling them that how often varies, that message and data rates may apply, and that they can reply STOP to stop and HELP for help. `texts: false` turns them off.
 - **A whole group:** keeping a group out of everyone else's searches is Hide from search (`manage_groups` `hide_from_search`), which takes a plan and Who can join and find it. Say so and point to Openbook's website, never a price. Hiding or blocking one of their own contacts is always theirs to do.
 
+- **How requests reach them:** which ways a request comes, when its email does, and putting one off for a day are in the notifications skill.
+
 Nobody is told when they're hidden or blocked.
