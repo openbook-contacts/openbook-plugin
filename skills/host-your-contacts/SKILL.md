@@ -44,4 +44,8 @@ A new group of their own shows on their phones from the start. Private Contacts 
 - They see it by its name, like Family & Friends, or Private Contacts as the person's, like “Maya's Private Contacts”, and only what its rules show. They can't see the person's notes only they see.
 - The invite also lets someone new make their account at once.
 
+## Changing their mind
+
+If they'd rather Openbook not keep the contacts they added, `delete_added_contacts`, as Manage Account's Delete the contacts you added does, deletes for good the contacts in their Private Contacts that they added with Find people through contacts or by email and that are in no other group of theirs, hidden from requests or not, and the copy Openbook kept to find the people they know. A contact they also put in another group stays there. Recently Deleted doesn't keep them and nothing undoes it, so say that plainly and confirm first; adding their contacts again brings them back. Contacts in a group of their own that they imported aren't touched.
+
 Confirm each step before doing it.

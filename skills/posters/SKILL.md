@@ -1,6 +1,6 @@
 ---
 name: posters
-description: "Set contact posters and call posters: the picture that fills a contact's screen on an iPhone, with its QR code, and the one that fills the screen when they call. On the person's own phones, for one contact, many or every contact, ones they get later too; for everyone in a group they run; a photo or several spread across contacts in one call, a picture made from their words with the parts iOS covers kept clear, a Memoji that looks like someone, or a monogram, with a photo style and a look for the name on calls, and their own card's posters, which reach other people's phones with their QR Card."
+description: "Set contact posters and call posters: the picture that fills a contact's screen on an iPhone, with its QR code, and the one that fills the screen when they call. On the person's own phones, for one contact, many or every contact, ones they get later too; for everyone in a group they run; a photo or several spread across contacts in one call, a picture made from their words with the parts iOS covers kept clear, a Memoji that looks like someone, or a monogram, with a photo style and a look for the name on calls, and their own card's posters, which reach other people's phones with Contact Posters."
 ---
 
 # Posters
@@ -15,15 +15,15 @@ On an iPhone or iPad on iOS 27, a contact shows three pictures, each set on its 
 - **The contact poster:** the picture that fills the contact's screen behind their name, with the card's QR code on a white plate beside the name, or above it where the name is too long, at the right or the left, with Openbook's logo under it.
 - **The call poster:** the picture that fills the screen when they call, in the Phone app's Favorites and in Edit, with no QR code and Openbook's logo low and large. Until it's set on its own, it's the contact poster's picture.
 
-The two are the **posters**. iOS 18 and Macs show none. Posters reach phones at their next sync and can take a few minutes more to show; `contact_photo`'s `devices` says whether each phone has the new one yet (`contact-photos`). Never call a poster or a picture a QR Card: the QR Card is what a person earns or upgrades to.
+The two are the **posters**. iOS 18 and Macs show none. Posters reach phones at their next sync and can take a few minutes more to show; `contact_photo`'s `devices` says whether each phone has the new one yet (`contact-photos`). Contact Posters, with capitals, is what a person earns or upgrades to, which puts their own photo and posters on everyone’s phones; a contact poster is the picture. Never say QR Card, its old name.
 
 ## Who sees what
 
 - **What the person sets for a contact shows only on their own phones.** Anyone who sees a contact can set its posters, with no edit access, and nobody else sees them or is told.
 - **A group's posters for everyone** (`groups` with `for_everyone: true`): a group's owners, or anyone holding How it looks there, set posters every contact of it shows on the phones of everyone who sees them. A contact in several such groups shows their photo posters together above its name, the one set last first.
-- **Their own posters** (`my_card: true`) always show on their own phones, and on other people's phones only while they have their QR Card, earned or upgraded to. Say it comes with their QR Card, never a price.
-- **On their phones,** what they set for a contact shows first; else a poster Openbook's team put on that contact's cards on their phones; else, where that contact's person has a QR Card, that person's own; else their own posters for every contact (`all_contacts`); else what its groups' owners set for everyone in them; else Openbook's: the contact's photo framed on their faces, or their initials on Aurora.
-- **The QR code** stays on the contact poster whoever set its picture, as the card carries it: a group's code, or a card's own. A card shows none where its group turned codes off, or where the person picked Their photo or keeps contacts' own photos. A contact they uploaded to their Private Contacts keeps its code until they have their QR Card.
+- **Their own posters** (`my_card: true`) always show on their own phones, and on other people's phones only while they have Contact Posters, earned or upgraded to. Say it comes with Contact Posters, never a price.
+- **On their phones,** what they set for a contact shows first; else a poster Openbook's team put on that contact's cards on their phones; else, where that contact's person has Contact Posters, that person's own; else their own posters for every contact (`all_contacts`); else what its groups' owners set for everyone in them; else Openbook's: the contact's photo framed on their faces, or their initials on Aurora.
+- **The QR code** stays on the contact poster whoever set its picture, as the card carries it: a group's code, or a card's own. A card shows none where its group turned codes off, or where the person picked Their photo or keeps contacts' own photos. A contact they uploaded to their Private Contacts keeps its code until they have Contact Posters.
 
 `contact_photo` with one `contact` says what its contact photo, contact poster and call poster are on their phones and whose poster the phone shows (`you`, `openbook_team`, `them`, `your_default`, `group` with the groups and `mosaic` where several show together, or `openbook`); `my_card` says their own. When someone asks for a contact's “photo” without saying which, `contact-photos` says what to ask. `poster_options` lists every choice below, and where each shows.
 
@@ -45,6 +45,25 @@ So the person's chat isn't used up on work Openbook does itself:
 - **Read back the answer as it comes:** how many contacts it set, the first 10 by name, how many `more`, `skipped`, each left out with why, and `shows`, where the change shows and what it left alone. Don't fetch the rest. Where `pictures` says a picture's faces, or a picture with no face, fell `under` the name, the QR code, the buttons or a call's name, say so plainly and offer another picture; nothing was refused.
 
 Openbook draws each contact's poster on its own, so a thousand posters take minutes to reach their phones, not a thousand calls. Confirm once with the person before the call, saying what it sets and on whose phones, then make it.
+
+## Choosing their own poster with them
+
+When someone wants a contact poster of their own, or comes from Openbook's Home asking for help choosing one, do the finding for them, one step at a time:
+
+1. **See what they have.** `my_card` says whether they have a poster (`contact_poster`) or a photo (`photo`) already. To change one they like, skip to step 4.
+2. **Find the photo.** Most people already have one they like and couldn't say where it is, so look before asking.
+   - Anywhere else, ask for a photo as an https link that opens without signing in.
+   - With no photo they like, offer a Memoji that looks like them or a monogram, below.
+3. **Look at it with them.** Say in a line how it will fill a tall screen, and suggest at most two changes worth making. A contact's photo is often small, and a small one comes out soft full screen: say so, and offer to look for a larger one. Never alter their face or make a new picture of them unless they ask for it.
+4. **Make it theirs,** from what they say:
+   - “Closer”, “the other person”, “my face is cut off”: `face`, pointing at theirs, or crop the photo yourself and show it.
+   - “Black and white”, “more color”, “all one tone”: `photo_style`.
+   - “The edges look wrong”: `background`.
+   - “The code covers something”: `qr_code_side: "left"`.
+   - “A different font when I call”: `call_name`. “Another photo when I call”: `call_picture`.
+5. **Confirm once, then set it:** one `set_posters` call with `my_card: true`, the photo as `picture`.
+   Offer to make it their contact photo too, the small circle, with `update_my_card`'s `photo`.
+6. **Say what happened.** Read the answer's `pictures`: where a face fell `under` something, say so and offer the fix. Their own phones show it from their next sync, and `page` from `my_card` shows it now. Where `posters_shown_to_others` is false, say other people's phones show it with Contact Posters, never a price. Then ask if they'd change anything, and go back to step 4 as often as they like: `photo_style`, `qr_code_side` and `call_name` alone keep the photo that's there, while a new `face` or `background` needs the photo sent again.
 
 ## A photo
 

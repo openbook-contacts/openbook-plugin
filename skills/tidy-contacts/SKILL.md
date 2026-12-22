@@ -1,6 +1,6 @@
 ---
 name: tidy-contacts
-description: "Tidy an Openbook directory: find every likely duplicate in one call and merge the ones the person confirms in another, sort out the directory's Missing Group, bring back a contact from Recently Deleted (30 days), and approve or decline adds of mobile numbers the directory already has."
+description: "Tidy an Openbook directory: find every likely duplicate in one call and merge the ones the person confirms in another, sort out the directory's Missing Group, bring back a contact from Recently Deleted (30 days), approve or decline adds of mobile numbers the directory already has, change or remove a note in a contact's note history as an owner, and what an app watching Openbook hears about the Missing Group and Recently Deleted."
 ---
 
 # Tidy a directory
@@ -23,8 +23,16 @@ Openbook keeps one contact per mobile number in a directory, so duplicates are t
 
 `search_contacts` with `recently_deleted: true` lists what was deleted, when each goes for good and the groups it left. `manage_groups` `add_contacts` with a group brings one back into it. An owner deleting one that's already there deletes it for good at once: confirm that twice.
 
+## Notes that need fixing
+
+Owners can change the words of one entry in a contact's note history, or remove it: `edit_note` with the `contact`, the `note`, the entry's ID from `get_contact`, and `text`, the new words, or null to remove it. Show the entry and the change, and confirm first. Everyone else only adds notes (`add_note`), and a note only its author sees is theirs alone (`notes_only_you`).
+
 ## Adds waiting for an owner
 
 When someone who isn't an owner adds a mobile number the directory already has, it waits. `waiting_adds` shows them, and `review_adds` `approve` or `decline` answers each, with the contact and group it names.
+
+## When an app watches
+
+An app watching Openbook for an owner can hear, once a day while there are any, “Contacts in no group”, how many contacts wait in a directory's Missing Group (`count`), and “Deleted contacts are about to go for good”, how many in its Recently Deleted go for good within 3 days. Each names the `directory`, narrows by it, and comes only when the owner asks for it by name; `watch-openbook` names each event and says how to watch. On either, list them as above and ask what to do with each.
 
 Removing and deleting are different: say “take out of the group” for a removal, and “delete” only for `delete_contact`.

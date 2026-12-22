@@ -13,7 +13,7 @@ One thing to hear about is one notice, however many ways it goes. There are thre
 
 - `requests`, Requests to you: someone asking for a contact's number or email, looking for someone through them, suggesting a change, or waiting for their approval.
 - `answers`, Answers: someone sharing what they asked for, or saying no.
-- `groups`, Group news: a group shared with them, a group that's full, a plan or a payment to join, and their QR Card.
+- `groups`, Group news: a group shared with them, a group that's full, a plan or a payment to join, and their Contact Posters.
 
 A notice climbs in this order, and stops as soon as the person opens it or it's answered:
 
@@ -46,7 +46,7 @@ Good answers to common asks:
 
 ## Catching up here
 
-Nothing arrives here by itself, so check when the person opens a conversation about Openbook: `my_access` says what's waiting (below), and the answer-requests skill goes through it. `watching` lists any other app that watches Openbook for them.
+Nothing arrives here by itself, so check when the person opens a conversation about Openbook: `my_setup` for what's left to set up, `my_access` for what's waiting (below), `whats_new` for what happened and `my_agenda` for what's on, and the answer-requests skill goes through what waits. `watching` lists any other app that watches Openbook for them (the watch-openbook skill).
 
 ## What's waiting
 
@@ -78,7 +78,7 @@ If `my_access` says `email_bounced` or `email_marked_spam`, Openbook stopped ema
 
 ## Birthdays and each group's day
 
-Birthdays have their own ways, group by group, in `update_settings` `birthdays` (the birthdays skill); a group's morning email of its events and reminders is `morning_email` in `group_reminders_events`.
+Birthdays have their own ways, group by group, in `update_settings` `birthdays`, and `upcoming_birthdays` lists the ones coming (the birthdays skill); a group's morning email of its events and reminders is `morning_email` in `group_reminders_events` (the group-reminders skill).
 
 ## What not to do
 

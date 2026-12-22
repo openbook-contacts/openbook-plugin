@@ -1,6 +1,6 @@
 ---
 name: groups-and-access
-description: "Run groups in Openbook: create, rename and delete groups, set what everyone in a group sees (Visible, Request required or Hidden), give people access and group permissions, choose who can invite, set a group's logo, see the activity log, and move a group of the person's own into an organization."
+description: "Run groups in Openbook: create, rename and delete groups, set what everyone in a group sees (Visible, Request required or Hidden), give people access and group permissions, choose who can invite and join, and set a group's logo."
 ---
 
 # Groups and access
@@ -27,7 +27,7 @@ Each part takes its own permission, and owners hold them all. `my_access` says w
 
 ## Inviting and joining
 
-`manage_groups` `update`, with Who can join and find it: `anyone_can_invite` (everyone with access can invite), `auto_approve` (people asking to join get in without waiting) and `add_from_links` (people who join from an invite link or the QR code are added to the group as contacts too). Some of these take a plan to turn off.
+`manage_groups` `update`, with Who can join and find it: `anyone_can_invite` (everyone with access can invite), `auto_approve` (people asking to join get in without waiting) and `add_from_links` (people who join from an invite link or the QR code are added to the group as contacts too). Some of these take a plan to turn off. `page` gives an organization's group a page on the web that people can request to join from (`join-and-leave`): `anyone`, which search engines list, `link`, only for whoever has its address, which takes a plan, or `none`, where every group starts. Everyone who requests from it waits for an owner or someone with Give access.
 
 ## The QR photo and the logo
 
@@ -37,11 +37,8 @@ With a plan, people with How it looks set the group's **logo**, which fills its 
 
 `qr_on_cards: false`, which takes a plan, leaves the code off its contacts' posters, and `words_on_photos: false`, Openbook on posters, which takes a plan too, leaves Openbook's logo off them.
 
-## Owners
+## Owners and directories
 
-- `manage_owners` adds or removes owners; `transfer_ownership` hands over the organization; `leave_organization` steps down.
-- `update_directory` renames a directory, whose name starts every one of its groups on phones; `update_organization` renames the organization, which phones never show.
-- `activity_log` shows who changed what, through which app.
-- `move_to_organization` moves a group of the person's own, from Personal, into an organization they own, with its contacts, access and invites; it can't move back, so confirm.
+Owners, ownership, the activity log, renaming a directory or organization and moving a group of the person's own into an organization are `run-a-directory`.
 
-Hide from search, `qr_on_cards: false` and growing past the free plan's 25 users, 5 groups or 1,000 contacts take a plan: say so and point to Openbook's website, never a price.
+Hide from search, `qr_on_cards: false`, a logo and growing past a directory's room take a plan: say so and point to Plans and billing on Openbook's website, for whoever pays, never a price.

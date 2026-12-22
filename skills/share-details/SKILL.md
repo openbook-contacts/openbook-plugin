@@ -18,6 +18,6 @@ description: "Share contact details on Openbook before anyone asks: the person's
 5. **Never say whether a number uses Openbook.** The result reads the same either way, so say only that it's shared and that the person sees it once they're on Openbook with that number.
 6. **See what they've shared:** `my_shares` lists it, with groups and with people, each with its ID.
 7. **Stop sharing:** `share_details` with `action: "stop"` and `share`, the ID from `my_shares`, only when the person says so. It ends the share and takes back what it put in someone's By Request.
-8. **Their whole card, for anyone:** `link` from `my_card` opens their QR Card, where people request their contact and get it once they say yes.
+8. **Their whole card, for anyone:** `link` from `my_card` opens their card, where people request their contact and get it once they say yes.
 
 Shares with one person stop at 20 a day. If they'd rather someone ask them instead, that's a request: see the answer-requests skill.
