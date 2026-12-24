@@ -6,6 +6,8 @@ description: "Set up Openbook right after installing it: see what the person can
 # Get started with Openbook
 
 
+**Someone with a directory's code,** like DM7K2Q4X, from an email about a directory Openbook made for their organization: make it theirs before changing anything in it. `send_claim_code` with the code emails 6 digits to the address that email went to, and says part of it so they know which inbox to look in. Ask them for the digits, then `claim_directory` with both. They own it alone from then. If its answer says people are in it already, show who with `group_access` and ask whether they should stay. Then do what they asked for first, confirming each change, and offer to delete the made-up people, last name Sample, as real ones go in.
+
 **Right after someone connects,** call `my_setup` and walk them through what's left, one step at a time, starting at `next`:
 
 - **An email:** they confirm one on My Card, with the code Openbook emails. Never ask for a code here.

@@ -1,6 +1,6 @@
 ---
 name: group-notes
-description: "A group's notes in Openbook: pages of plain text about the group, like the season's rules or where to park, which everyone who sees the group reads, and for whoever holds Notes adding, changing and deleting them. Use for anything about a group's notes, never a contact's Notes."
+description: "A group's notes in Openbook: pages of plain text about the group, like the season's rules or where to park, which everyone who sees the group reads, in the app and in Notes on their iPhone, iPad or Mac, and for whoever holds Notes adding, changing and deleting them. Use for anything about a group's notes, never a contact's Notes."
 ---
 
 # A group's notes
@@ -21,6 +21,16 @@ A group note is a page of plain text about the group, with a title, which everyo
    - `delete` with the `note`, for everyone.
 
 A group holds up to 100 group notes: once full, delete ones it no longer needs first. Openbook tells nobody by email or on phones when one is added or changed.
+
+## In Notes on an iPhone, iPad or Mac
+
+Everyone with Openbook on an iPhone, iPad or Mac has an Openbook account in Notes, with a folder for each group they show in Contacts that has a note, or where they hold Notes, named as the group is, like “Riverside FC • Parents”.
+
+- A note added or changed here is there the next time they open Notes. Nothing alerts them.
+- Whoever holds Notes on the group can change a note, or add one in the group's folder, in Notes itself, and it's the group's for everyone.
+- Anyone else's change in Notes isn't kept: the note goes back to what the group has.
+- A note's first line is its title.
+- A device added before Notes came needs Openbook installed again, from their Devices page (the set-up-phones skill).
 
 ## Watching them
 

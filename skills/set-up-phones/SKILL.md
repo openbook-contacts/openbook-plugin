@@ -25,6 +25,8 @@ One profile adds four accounts, each listed under Lists in Contacts:
 
 Each contact's card there is a person, named as the contact is, with its groups as its company, each by its name alone, like “Coaches, Parents”, and a group's directory too, like “Riverside FC • Parents”, only where another of their directories has a group of that name. Its photo is the contact's photo, or their initials, with no QR code; for people who can invite to the group, an iPhone with the latest iOS shows a small QR code on the card's poster, the full-screen picture behind the name. Contacts links a card to a contact of the same name in another account, like iCloud, so that person shows once.
 
+The same profile adds an Openbook account in Notes, which holds no email: a folder for each group they show in Contacts that has a group note, or where they hold Notes (the group-notes skill). A device set up before it has no such account until Openbook is installed again from their Devices page.
+
 A phone or Mac whose profile is from before these four accounts shows only a group in each account, which says to reinstall from the Devices page on Openbook's website: `my_devices` marks it `needs_reinstall`, and the user opens their Devices page on that device and taps Reinstall, which puts the four accounts in place of what's there. Android shows every group in one list of labels.
 
 ## Seeing and removing devices
